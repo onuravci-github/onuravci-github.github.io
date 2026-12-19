@@ -1,13 +1,189 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creaps</title><style>body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:#14161B;color:#E7E9EE}main{max-width:880px;margin:0 auto;padding:48px 24px}h1{font-size:34px;margin:0 0 6px}.sub{color:#959BA8;margin:0 0 32px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.card{display:block;background:#21242C;border:1px solid #343844;border-radius:14px;padding:16px 18px;color:inherit;text-decoration:none}.card:hover{border-color:#6E8DFF}.card h2{font-size:18px;margin:0 0 6px}.card p{margin:0;color:#959BA8;font-size:14px}a{color:#8FA6FF}footer{margin-top:40px;color:#959BA8;font-size:13px}h3{margin-top:28px}li{margin:6px 0}</style></head><body><main>
-<h1>Creaps</h1><p class="sub">Small, polished Windows apps by Onur AVCI. Get them all at once with <a href="https://github.com/onuravci-github/CreapsInstaller/releases/latest">Creaps Hub</a>.</p>
-<div class="grid">
-<a class="card" href="https://github.com/onuravci-github/Scrapbook"><h2>Scrapbook</h2><p>An infinite-canvas notebook for notes, photos and reminders.</p></a>
-<a class="card" href="https://github.com/onuravci-github/Painter"><h2>Painter</h2><p>Paint, edit photos and make collages, with local AI tools.</p></a>
-<a class="card" href="https://github.com/onuravci-github/Tidy"><h2>Tidy</h2><p>Disk map, instant file search and safe PC care.</p></a>
-<a class="card" href="https://github.com/onuravci-github/Alchemy"><h2>Alchemy</h2><p>Convert video, audio, images, PDFs and documents.</p></a>
-<a class="card" href="https://github.com/onuravci-github/Cutline"><h2>Cutline</h2><p>A fast timeline video editor with a command-line tool.</p></a>
-<a class="card" href="https://github.com/onuravci-github/Capture"><h2>Capture</h2><p>Screen recorder and screenshot tool that waits in the tray.</p></a>
-<a class="card" href="https://github.com/onuravci-github/Bridge"><h2>Bridge</h2><p>Use your other Windows PC as if you were sitting at it.</p></a>
-</div>
-<footer><a href="privacy.html">Privacy policy</a> · © 2026 Onur AVCI</footer>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creaps · Small Windows apps, made with care</title>
+<meta name="description" content="Creaps: seven small, polished Windows apps by Onur AVCI. Get them all with Creaps Hub.">
+<link rel="icon" href="assets/flame.png">
+<style>
+:root{--bg:#0f1115;--panel:#181b22;--card:#1d2029;--line:#2c303c;--ink:#e9ebf1;--sub:#9aa1af;--a1:#6e8dff;--a2:#a06bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.glow{position:fixed;inset:-20% -10% auto -10%;height:720px;background:radial-gradient(600px 340px at 30% 20%,rgba(110,141,255,.20),transparent 70%),radial-gradient(520px 320px at 75% 10%,rgba(160,107,255,.18),transparent 70%);pointer-events:none;z-index:-1}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(15,17,21,.72);border-bottom:1px solid rgba(255,255,255,.05)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:.2px}
+.brand img{width:26px;height:26px}
+.nav a.navlink{color:var(--sub);margin-left:26px;font-size:14.5px;transition:color .15s}
+.nav a.navlink:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:84px 0 72px}
+.eyebrow{display:inline-block;font-size:13px;color:#c9d2ff;background:rgba(110,141,255,.12);border:1px solid rgba(110,141,255,.28);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+h1{font-size:56px;line-height:1.05;margin:0 0 20px;letter-spacing:-1px;font-weight:700}
+h1 .grad{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.6;color:var(--sub);margin:0 0 32px;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;font-weight:600;padding:14px 26px;border-radius:14px;box-shadow:0 10px 30px rgba(126,120,255,.35);transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(126,120,255,.5)}
+.btn.small{padding:9px 16px;border-radius:11px;font-size:14px;box-shadow:0 6px 18px rgba(126,120,255,.28)}
+.ghost{display:inline-flex;align-items:center;padding:14px 22px;border-radius:14px;border:1px solid var(--line);color:var(--ink);margin-left:12px;transition:border-color .15s,background .15s}
+.ghost:hover{border-color:#4a5164;background:rgba(255,255,255,.03)}
+.meta{margin-top:18px;color:var(--sub);font-size:13.5px}
+.shot{position:relative}
+.shot img{width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .5s ease}
+.shot:hover img{transform:perspective(1400px) rotateY(0) rotateX(0)}
+section h2{font-size:32px;margin:0 0 8px;letter-spacing:-.4px}
+section .sub{color:var(--sub);margin:0 0 34px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.45);border-color:#3b4152}
+.poster{display:block;aspect-ratio:16/9;overflow:hidden;background:#11131a}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .poster img{transform:scale(1.03)}
+.body{position:relative;padding:44px 22px 22px}
+.icon{position:absolute;top:-34px;left:20px;width:64px;height:64px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.body h3{margin:0 0 6px;font-size:20px}
+.body p{margin:0 0 18px;color:var(--sub);font-size:14.5px;line-height:1.5;min-height:44px}
+.actions{display:flex;align-items:center;justify-content:space-between}
+.link{color:var(--sub);font-size:14px;transition:color .15s}
+.link:hover{color:var(--ink)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:80px 0}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat b{display:block;margin-bottom:6px;font-size:15.5px}
+.feat span{color:var(--sub);font-size:14px;line-height:1.5}
+footer{border-top:1px solid var(--line);margin-top:90px;padding:30px 0 40px;color:var(--sub);font-size:13.5px;display:flex;justify-content:space-between}
+footer a:hover{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px}h1{font-size:42px}.feats{grid-template-columns:1fr 1fr}.nav a.navlink{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}.shot img{transform:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header><div class="wrap"><nav class="nav">
+  <a class="brand" href="#"><img src="assets/flame.png" alt="">Creaps</a>
+  <div><a class="navlink" href="#apps">Apps</a><a class="navlink" href="privacy.html">Privacy</a><a class="navlink" href="https://github.com/onuravci-github">GitHub</a></div>
+</nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">7 apps · Windows 10/11 · English &amp; Türkçe</span>
+      <h1>Small apps,<br><span class="grad">made with care.</span></h1>
+      <p class="lead">A notebook, a painter, a disk tidier, a converter, a video editor, a screen recorder and a remote desktop. Install them all from one place with <b>Creaps Hub</b>, and they keep themselves up to date.</p>
+      <a class="btn" href="https://github.com/onuravci-github/CreapsInstaller/releases/latest/download/CreapsHub.exe">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download Creaps Hub</a><a class="ghost" href="#apps">Browse apps</a>
+      <div class="meta">Free · No account needed · Your files stay on your PC</div>
+    </div>
+    <div class="shot"><img src="assets/hub.webp" alt="Creaps Hub showing all apps"></div>
+  </section>
+
+  <section id="apps">
+    <h2 class="reveal">The apps</h2>
+    <p class="sub reveal">Each one does one thing well. Download one, or get them all with the Hub.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Scrapbook"><img src="assets/scrapbook-poster.webp" alt="Scrapbook poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/scrapbook-icon.png" alt="" width="64" height="64">
+          <h3>Scrapbook</h3>
+          <p>An infinite-canvas notebook for notes, photos, lists and reminders.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Scrapbook/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Scrapbook">GitHub →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Painter"><img src="assets/painter-poster.webp" alt="Painter poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/painter-icon.png" alt="" width="64" height="64">
+          <h3>Painter</h3>
+          <p>Paint, edit photos and make collages, with local AI tools.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Painter/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Painter">GitHub →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Tidy"><img src="assets/tidy-poster.webp" alt="Tidy poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/tidy-icon.png" alt="" width="64" height="64">
+          <h3>Tidy</h3>
+          <p>See what fills your disk, find any file instantly, keep your PC tidy.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Tidy/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Tidy">GitHub →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Alchemy"><img src="assets/alchemy-poster.webp" alt="Alchemy poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/alchemy-icon.png" alt="" width="64" height="64">
+          <h3>Alchemy</h3>
+          <p>Convert video, audio, images, PDFs and documents in one click.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Alchemy/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Alchemy">GitHub →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Cutline"><img src="assets/cutline-poster.webp" alt="Cutline poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/cutline-icon.png" alt="" width="64" height="64">
+          <h3>Cutline</h3>
+          <p>A fast, friendly video editor with a CLI your AI agent can drive.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Cutline/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Cutline">GitHub →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Capture"><img src="assets/capture-poster.webp" alt="Capture poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/capture-icon.png" alt="" width="64" height="64">
+          <h3>Capture</h3>
+          <p>Record your screen or grab a screenshot, right from the tray.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Capture/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Capture">GitHub →</a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="poster" href="https://github.com/onuravci-github/Bridge"><img src="assets/bridge-poster.webp" alt="Bridge poster" loading="lazy"></a>
+        <div class="body">
+          <img class="icon" src="assets/bridge-icon.png" alt="" width="64" height="64">
+          <h3>Bridge</h3>
+          <p>Use your other Windows PC as if you were sitting at it.</p>
+          <div class="actions">
+            <a class="btn small" href="https://github.com/onuravci-github/Bridge/releases/latest">Download</a>
+            <a class="link" href="https://github.com/onuravci-github/Bridge">GitHub →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="feats">
+    <div class="feat reveal"><b>One installer</b><span>The same clean setup for every app: one click, admin approval once, done.</span></div>
+    <div class="feat reveal"><b>Updates itself</b><span>Each app and the Hub check GitHub and update in place, settings kept.</span></div>
+    <div class="feat reveal"><b>Private by default</b><span>No analytics, no accounts. Your notes, photos and videos never leave your PC.</span></div>
+    <div class="feat reveal"><b>Two languages</b><span>English and Turkish, picked from your Windows language.</span></div>
+  </div>
+
+  <footer><span>© 2026 Onur AVCI · Creaps</span><span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/onuravci-github">GitHub</a></span></footer>
+</main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+</script>
+</body>
+</html>
