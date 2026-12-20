@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy · Creaps</title><link rel="icon" href="assets/flame.png">
 <style>body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:#0f1115;color:#e9ebf1;line-height:1.65}main{max-width:760px;margin:0 auto;padding:56px 28px 80px}.sub{color:#9aa1af}h3{margin:34px 0 8px;font-size:19px}a{color:#9db0ff}li{margin:8px 0}code{background:#1d2029;border:1px solid #2c303c;border-radius:6px;padding:1px 6px}footer{margin-top:48px;color:#9aa1af;font-size:14px}.top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;margin-bottom:38px;color:#e9ebf1;text-decoration:none}.top img{width:26px}</style></head>
 <body><main><a class="top" href="index.html"><img src="assets/flame.png" alt="">Creaps</a>
-<h1 style="font-size:40px">Privacy policy</h1><p class="sub">Creaps apps (Scrapbook, Painter, Tidy, Alchemy, Cutline, Capture, Bridge, Creaps Hub). Last updated: December 2026.</p>
+<h1 style="font-size:40px">Privacy policy</h1><p class="sub">Creaps apps (Scrapbook, Painter, Tidy, Alchemy, Cutline, Capture, Bridge, Toolbelt, Creaps Hub). Last updated: December 2026.</p>
 <h3>Your data stays on your computer</h3>
 <p>The apps store your files, notes and settings only on your own computer. They do not collect analytics, usage data or personal information, and they have no servers of their own.</p>
 <h3>Update checks</h3>
@@ -13,6 +13,15 @@
 <li>Backups are encrypted on your computer with your password before upload, so neither Google nor anyone else can read them.</li>
 <li>Your Google sign-in token is stored only on your computer, encrypted for your Windows account. You can disconnect at any time in Scrapbook's settings, and revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 <li>Data received from Google APIs is used only to store and restore your own backups and is never shared with anyone.</li>
+</ul>
+<h3>Toolbelt: clipboard history, scanning and the shelf</h3>
+<ul>
+<li>Toolbelt keeps a history of what you copy (text, links, file paths and images) only on your computer, in <code>%APPDATA%\Creaps\Toolbelt\clipboard</code>. Nothing is uploaded or synced.</li>
+<li>You decide how long it is kept (until the PC shuts down, 1, 7 or 30 days, or until you clear it), how many items and how much space images may use, and you can clear it, pause it or turn it off at any time.</li>
+<li>Copies that password managers mark as private are never saved. Card numbers, IBANs and password-like text are hidden and deleted after a minute, or never saved, as you choose. Apps you pick in the settings are ignored.</li>
+<li>Reading QR codes and text from the screen or an image happens entirely on your computer (ZXing.Net and the text recognition built into Windows). Screen captures used for scanning and picking colours are kept in memory only and are not saved.</li>
+<li>Links found in QR codes are never opened automatically; Toolbelt shows where a link goes before you open it.</li>
+<li>The shelf only remembers the paths of the files you put on it; it never moves, copies or uploads them.</li>
 </ul>
 <h3>Contact</h3>
 <p>Questions: open an issue on the app's GitHub page, e.g. <a href="https://github.com/onuravci-github/Scrapbook/issues">Scrapbook issues</a>.</p>
