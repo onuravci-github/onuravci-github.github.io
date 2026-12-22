@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creaps · Small Windows apps, made with care</title>
-<meta name="description" content="Creaps: eight small, polished Windows apps by Onur AVCI. Get them all with Creaps Hub.">
+<title>Creaps · Small desktop apps, made with care</title>
+<meta name="description" content="Creaps: eight small, polished apps by Onur AVCI for Windows, now coming to the Mac one by one. Get them all with Creaps Hub.">
 <link rel="icon" href="assets/flame.png">
 <style>
 :root{--bg:#0f1115;--panel:#181b22;--card:#1d2029;--line:#2c303c;--ink:#e9ebf1;--sub:#9aa1af;--a1:#6e8dff;--a2:#a06bff}
@@ -73,13 +73,13 @@ footer a:hover{color:var(--ink)}
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow">8 apps · Windows 10/11 · English &amp; Türkçe</span>
+      <span class="eyebrow">8 apps · Windows 10/11 · now arriving on Mac · English &amp; Türkçe</span>
       <h1>Small apps,<br><span class="grad">made with care.</span></h1>
       <p class="lead">A notebook, a painter, a disk tidier, a converter, a video editor, a screen recorder, a remote desktop and a toolbelt of everyday tools. Install them all from one place with <b>Creaps Hub</b>, and they keep themselves up to date.</p>
       <a class="btn" id="hub" href="https://github.com/onuravci-github/CreapsInstaller/releases/latest/download/CreapsHub.exe">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         <span>Download Creaps Hub</span></a><a class="ghost" href="#apps">Browse apps</a>
-      <div class="meta">Free · No account needed · Your files stay on your PC</div>
+      <div class="meta">Free · No account needed · Your files stay on your computer</div>
     </div>
     <div class="shot"><img src="assets/hub.webp" alt="Creaps Hub showing all apps"></div>
   </section>
@@ -191,7 +191,7 @@ footer a:hover{color:var(--ink)}
     <div class="feat reveal"><b>One installer</b><span>The same clean setup for every app: one click, admin approval once, done.</span></div>
     <div class="feat reveal"><b>Updates itself</b><span>Each app and the Hub check GitHub and update in place, settings kept.</span></div>
     <div class="feat reveal"><b>Private by default</b><span>No analytics, no accounts. Your notes, photos and videos never leave your PC.</span></div>
-    <div class="feat reveal"><b>Two languages</b><span>English and Turkish, picked from your Windows language.</span></div>
+    <div class="feat reveal"><b>Two languages</b><span>English and Turkish, picked from your system language.</span></div>
   </div>
 
   <footer><span>© 2026 Onur AVCI · Creaps</span><span><a href="privacy.html">Privacy policy</a> · <a href="https://github.com/onuravci-github">GitHub</a></span></footer>
@@ -203,7 +203,7 @@ document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(
 // ---------- the right download for this computer ----------
 // Repositories whose latest release has Mac files (…-Mac-arm64.dmg and …-Mac-x64.dmg). Add a name here when its Mac version is out:
 // until then Mac visitors are told so, and nothing else on the page changes.
-const MAC_READY=[];
+const MAC_READY=['CreapsInstaller','Capture'];
 const OWNER='https://github.com/onuravci-github/';
 
 function system(n){
@@ -254,6 +254,11 @@ const WINDOWS='-Setup.exe',macFile=c=>'-Mac-'+c+'.dmg';
   };
   const hub=document.getElementById('hub');
   setup(hub,hub.querySelector('span'),'CreapsInstaller',null,document.querySelector('.hero .meta'));
+  if(os==='mac'&&MAC_READY.length){
+    const first=document.createElement('div');first.className='alt';
+    first.textContent='First start on a Mac: if macOS stops the app, choose Done, then System Settings → Privacy & Security → Open Anyway.';
+    document.querySelector('.hero .alt').after(first);
+  }
   document.querySelectorAll('.card').forEach(c=>{const b=c.querySelector('.btn');setup(b,b,b.href.split('/')[4],WINDOWS,c.querySelector('.actions'))});
 })();
 </script>
