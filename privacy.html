@@ -14,7 +14,7 @@
 <li>Your Google sign-in token is stored only on your computer, encrypted for your Windows account. You can disconnect at any time in Scrapbook's settings, and revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
 <li>Data received from Google APIs is used only to store and restore your own backups and is never shared with anyone.</li>
 </ul>
-<h3>Toolbelt: clipboard history, scanning and the shelf</h3>
+<h3>Toolbelt</h3>
 <ul>
 <li>Toolbelt keeps a history of what you copy (text, links, file paths and images) only on your computer, in <code>%APPDATA%\Creaps\Toolbelt\clipboard</code>. Nothing is uploaded or synced.</li>
 <li>You decide how long it is kept (until the PC shuts down, 1, 7 or 30 days, or until you clear it), how many items and how much space images may use, and you can clear it, pause it or turn it off at any time.</li>
@@ -22,6 +22,10 @@
 <li>Reading QR codes and text from the screen or an image happens entirely on your computer (ZXing.Net and the text recognition built into Windows). Screen captures used for scanning and picking colours are kept in memory only and are not saved.</li>
 <li>Links found in QR codes are never opened automatically; Toolbelt shows where a link goes before you open it.</li>
 <li>The shelf only remembers the paths of the files you put on it; it never moves, copies or uploads them.</li>
+<li><b>Snippets</b> are kept only on your computer, as plain text in <code>snippets.json</code> in Toolbelt's data folder. Don't store passwords there. Toolbelt does not listen to your keyboard.</li>
+<li><b>Phone</b> sends files and text directly between your computer and your phone over your own network, never over the internet. The page exists only while the Phone window is open, and its address holds a secret that is new every time. The connection is not encrypted, so use it on a network you trust. Files from the phone are saved in <code>Downloads\Toolbelt</code>; text from the phone goes to your clipboard and its history.</li>
+<li><b>Dictate</b> turns your speech into text on your own computer. Your voice is never uploaded, and the recording is not kept: on Windows it stays in memory, on a Mac it is a temporary file that is deleted right away. The text goes to your clipboard and its history. Recording starts only when you start it and stops when you end it, or after 10 minutes.</li>
+<li>The speech model for Dictate is downloaded from Hugging Face (huggingface.co) only when you press Download. Like any download, this shows them your IP address; Toolbelt sends nothing else about you.</li>
 </ul>
 <h3>Contact</h3>
 <p>Questions: open an issue on the app's GitHub page, e.g. <a href="https://github.com/onuravci-github/Scrapbook/issues">Scrapbook issues</a>.</p>
